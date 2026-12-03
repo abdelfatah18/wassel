@@ -1,0 +1,12 @@
+.st .brandbtn { background:var(--store-color); color:var(--store-text); }
+.st-brand { display:flex; align-items:center; gap:.8rem; }
+.st-brand img { width:52px; height:52px; border-radius:50%; object-fit:cover; background:var(--line); }
+.st-tag { color:var(--muted); margin:-.8rem 0 1.2rem; }
+.st-banner { width:100%; aspect-ratio:3/1; object-fit:cover; border-radius:10px; margin-bottom:1rem; background:var(--line); }
+.colors { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+.colors button { width:32px; height:32px; padding:0; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); }
+.colors button.on { box-shadow:0 0 0 3px var(--ink); }
+.colors input[type=color] { width:44px; height:36px; padding:0; margin:0; border:0; background:none; }
+.prev { border:1px dashed var(--line); border-radius:10px; padding:1rem; margin-top:1rem; }
+.prev .st-banner { margin-bottom:.6rem; }
+.okmsg { color:#0b6b35; font-weight:700; }

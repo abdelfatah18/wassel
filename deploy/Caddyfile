@@ -1,0 +1,60 @@
+# Caddy: بيقدّم الموقع، وبيعمل HTTPS تلقائي، وبيوجّه /api و/admin للباك إند.
+{
+	email {$ACME_EMAIL}
+	# للدومين الفرعي: شيل علامات # من السطور التلاتة دي
+	# on_demand_tls {
+	# 	ask http://backend:8000/api/tls-check/
+	# }
+}
+
+{$DOMAIN} {
+	encode gzip zstd
+	request_body {
+		max_size 12MB
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /admin/* {
+		reverse_proxy backend:8000
+	}
+	handle /static/* {
+		reverse_proxy backend:8000
+	}
+	handle /media/* {
+		root * /srv
+		file_server
+	}
+	handle {
+		root * /srv/app
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# ------------------------------------------------------------------
+# الدومين الفرعي لكل متجر (اختياري، غير مجرّب): my-shop.موقعك.com
+# شيل علامات # من الجزء ده كمان، وكمّل خطوات DEPLOY-AR.md.
+# ------------------------------------------------------------------
+# https://*.{$DOMAIN} {
+# 	tls {
+# 		on_demand
+# 	}
+# 	encode gzip zstd
+# 	request_body {
+# 		max_size 12MB
+# 	}
+# 	handle /api/* {
+# 		reverse_proxy backend:8000
+# 	}
+# 	handle /media/* {
+# 		root * /srv
+# 		file_server
+# 	}
+# 	handle {
+# 		root * /srv/app
+# 		try_files {path} /index.html
+# 		file_server
+# 	}
+# }

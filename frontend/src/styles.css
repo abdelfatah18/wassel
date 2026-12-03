@@ -1,0 +1,31 @@
+:root { --bg:#f2f5f7; --ink:#14213d; --muted:#5b6678; --line:#d9e0e7; --brand:#1d4e89; --accent:#f2a93b; --danger:#b3261e; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Tajawal",system-ui,sans-serif; line-height:1.6; }
+h1 { font-size:1.9rem; font-weight:800; margin:0 0 .25rem; }
+h2 { font-size:1.2rem; margin:0 0 1rem; }
+.muted { color:var(--muted); margin:.25rem 0 1rem; }
+.center { text-align:center; margin-top:4rem; }
+a { color:var(--brand); font-weight:700; }
+label { display:block; font-weight:500; font-size:.95rem; }
+input, textarea { display:block; width:100%; margin-top:.3rem; padding:.65rem .75rem; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+input:focus, textarea:focus, button:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
+button { font:inherit; font-weight:700; border:0; border-radius:6px; padding:.7rem 1.2rem; background:var(--brand); color:#fff; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+button.link { background:none; color:var(--brand); padding:.3rem .5rem; }
+button.danger { color:var(--danger); }
+.error { color:var(--danger); font-weight:500; margin:0; }
+.auth { max-width:400px; margin:8vh auto; padding:0 1.25rem; }
+.auth form { display:grid; gap:1rem; margin-bottom:1rem; }
+.dash { max-width:880px; margin:0 auto; padding:1.5rem 1.25rem 4rem; }
+.dash header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; }
+.dash section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.25rem; margin-bottom:1.5rem; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+.grid .wide { grid-column:1/-1; }
+.list { list-style:none; margin:0; padding:0; }
+.list li { display:flex; align-items:center; gap:.75rem; padding:.75rem 0; border-top:1px solid var(--line); }
+.list li:first-child { border-top:0; }
+.list li.off { opacity:.5; }
+.list img, .ph { width:56px; height:56px; border-radius:6px; object-fit:cover; background:var(--line); flex:none; }
+.info { flex:1; display:flex; flex-direction:column; }
+.info span { color:var(--muted); font-size:.9rem; }
+@media (max-width:560px) { .grid { grid-template-columns:1fr; } }

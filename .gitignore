@@ -1,0 +1,14 @@
+.env
+*.sqlite3
+__pycache__/
+node_modules/
+.venv/
+venv/
+dist/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

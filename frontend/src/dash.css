@@ -1,0 +1,18 @@
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }
+.card small { color:var(--muted); display:block; }
+.card strong { font-size:1.6rem; font-weight:800; display:block; }
+.card span { color:var(--muted); font-size:.88rem; }
+.card.hl { border-right:5px solid var(--accent); }
+.bars { display:flex; align-items:flex-end; gap:6px; height:150px; padding-top:.5rem; }
+.bars div { flex:1; background:var(--brand); border-radius:4px 4px 0 0; min-height:3px; position:relative; }
+.bars div:hover::after { content:attr(data-tip); position:absolute; bottom:100%; right:50%; transform:translateX(50%); background:var(--ink); color:#fff; font-size:.75rem; padding:.2rem .4rem; border-radius:4px; white-space:nowrap; }
+.bar-axis { display:flex; justify-content:space-between; color:var(--muted); font-size:.8rem; margin-top:.3rem; }
+.meter { height:10px; background:var(--line); border-radius:6px; overflow:hidden; margin:.5rem 0 1rem; }
+.meter i { display:block; height:100%; background:var(--accent); }
+.plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+.plan { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.25rem; }
+.plan.pro { border:2px solid var(--brand); }
+.plan h3 { margin:0 0 .25rem; }
+.plan .price { font-size:1.7rem; font-weight:800; }
+.plan ul { padding-right:1.1rem; color:var(--muted); }
